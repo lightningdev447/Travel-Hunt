@@ -1,13 +1,13 @@
-import { Card, Carousel } from "flowbite-react";
+import { Button, Card, Carousel } from "flowbite-react";
 import PlacesCard from "./PlacesCard";
 
-const PopularPlaces = () => {
+const Places = (props) => {
   return (
-    <div className="container mx-auto my-5">
+    <div className="container mx-auto my-5 md:px-2 lg:px-24 sm:px-2">
       <div className="container ">
-        <div className="flex flex-row justify-between items-center border-b-2 border-gray-200 py-2">
+        <div className="flex flex-row justify-between items-center py-2">
           <h2 class="text-lg font-medium leading-none tracking-tight text-gray-700 md:text-3xl md:font-bold dark:text-white">
-            Popular Places
+            {props.props["name"]}
           </h2>
 
           <button class="relative group cursor-pointer text-sky-50  overflow-hidden h-8 w-24 rounded-2xl bg-sky-800 p-2 flex justify-center items-center font-light">
@@ -18,10 +18,24 @@ const PopularPlaces = () => {
             <p class="z-10">See more</p>
           </button>
         </div>
+        <hr className="w-[10vw] border-5 border-blue-400 h-[12px]"></hr>
+        <div className="flex flex-wrap gap-1">
+          <Button color="tranparent" className="text-sky-400">
+            Family
+          </Button>
+          <Button color="tranparent" className="text-gray-400 hover:text-sky-950">
+            Adventure
+          </Button>
+          <Button color="tranparent" className="text-gray-400 hover:text-sky-950">
+            Road Trip
+          </Button>
+          <Button color="tranparent" className="text-gray-400 hover:text-sky-950">
+            Hiking
+          </Button>
+        </div>
       </div>
       <div className="container mt-4">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <PlacesCard />
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
           <PlacesCard />
           <PlacesCard />
           <PlacesCard />
@@ -33,4 +47,4 @@ const PopularPlaces = () => {
   );
 };
 
-export default PopularPlaces;
+export default Places;
