@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 30, 2023 at 01:23 PM
+-- Generation Time: Jan 11, 2024 at 01:14 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -43291,7 +43291,6 @@ CREATE TABLE `hotel` (
   `id` varchar(64) NOT NULL,
   `name` varchar(128) NOT NULL,
   `city_id` varchar(64) NOT NULL,
-  `country_id` varchar(64) NOT NULL,
   `description` varchar(2048) NOT NULL,
   `wifi` tinyint(1) NOT NULL,
   `parking` tinyint(1) NOT NULL,
@@ -43324,21 +43323,6 @@ CREATE TABLE `location` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `room`
---
-
-CREATE TABLE `room` (
-  `id` int(11) NOT NULL,
-  `hotel_id` varchar(64) NOT NULL,
-  `price` double NOT NULL,
-  `type` varchar(64) NOT NULL,
-  `image` int(11) NOT NULL,
-  `is_booked` tinyint(1) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `trip`
 --
 
@@ -43362,7 +43346,7 @@ CREATE TABLE `user` (
   `firstname` varchar(128) NOT NULL,
   `lastname` varchar(128) NOT NULL,
   `email` varchar(128) NOT NULL,
-  `phone` varchar(11) NOT NULL
+  `password` varchar(128) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -43383,12 +43367,6 @@ ALTER TABLE `country`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `room`
---
-ALTER TABLE `room`
-  ADD PRIMARY KEY (`id`);
-
---
 -- Indexes for table `trip`
 --
 ALTER TABLE `trip`
@@ -43397,12 +43375,6 @@ ALTER TABLE `trip`
 --
 -- AUTO_INCREMENT for dumped tables
 --
-
---
--- AUTO_INCREMENT for table `room`
---
-ALTER TABLE `room`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `trip`
