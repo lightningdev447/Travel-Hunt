@@ -25,7 +25,7 @@ const Login = () => {
             "Authorization"
           ] = `Bearer ${response.data["access"]}`;
 
-          navigate("/traveller_home", { replace: true });
+          navigate("/", { replace: true });
         }
       })
       .catch((error) => {
@@ -33,6 +33,8 @@ const Login = () => {
           toast.error(
             error?.response?.status + "Unauthorized. Check your credentials"
           );
+        } else if (error?.response?.status === 400) {
+          toast.error(error?.response?.status + "User not found");
         } else {
           toast.error("Sorry an error occured.");
         }
@@ -83,10 +85,10 @@ const Login = () => {
                 Sign Up
               </a>
               <a
-                href="/admin_login"
-                className="text-right font-bold underline text-blue-700"
+                href="/admin-login"
+                className="font-bold underline text-blue-700 text-right"
               >
-                Do you own a business?
+                Log In as a Business User
               </a>
             </div>
           </div>
